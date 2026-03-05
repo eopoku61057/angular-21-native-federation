@@ -39,6 +39,10 @@ testem.log
 /typings
 __screenshots__/
 
+# .NET
+**/bin/
+**/obj/
+
 # System files
 .DS_Store
 Thumbs.db
