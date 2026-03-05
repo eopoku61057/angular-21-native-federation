@@ -1,0 +1,38 @@
+<section class="detail-header">
+  <span class="badge">Remote MFE</span>
+  <h2>Detailed Weather Forecast</h2>
+  <p>This component is served from the <strong>weather-remote</strong> micro-frontend (port 4201) and loaded dynamically by the shell via Native Federation.</p>
+</section>
+
+@if (loading()) {
+  <div class="loading">Loading&hellip;</div>
+}
+
+@if (error(); as err) {
+  <div class="error">{{ err }}</div>
+}
+
+@if (!loading() && !error()) {
+  <table class="weather-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th>Date</th>
+        <th>Summary</th>
+        <th>Temp (&deg;C)</th>
+        <th>Temp (&deg;F)</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (f of forecasts(); track f.date) {
+        <tr>
+          <td class="icon-cell">{{ f.icon }}</td>
+          <td>{{ f.date }}</td>
+          <td>{{ f.summary }}</td>
+          <td class="temp-c">{{ f.temperatureC }}&deg;C</td>
+          <td class="temp-f">{{ f.temperatureF }}&deg;F</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}

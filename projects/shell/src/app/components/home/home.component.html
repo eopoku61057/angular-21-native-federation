@@ -1,0 +1,40 @@
+<section class="hero">
+  <h1>Weather Dashboard</h1>
+  <p>Angular 21 + Native Federation + .NET API</p>
+</section>
+
+@if (loading()) {
+  <div class="loading-spinner">
+    <div class="spinner"></div>
+    <p>Loading weather data&hellip;</p>
+  </div>
+}
+
+@if (error(); as err) {
+  <div class="error-card">
+    <p>{{ err }}</p>
+  </div>
+}
+
+@if (!loading() && !error()) {
+  <div class="forecast-grid">
+    @for (forecast of forecasts(); track forecast.date) {
+      <div class="forecast-card">
+        <div class="card-icon">{{ forecast.icon }}</div>
+        <h3>{{ forecast.date }}</h3>
+        <p class="summary">{{ forecast.summary }}</p>
+        <div class="temps">
+          <span class="temp-c">{{ forecast.temperatureC }}&deg;C</span>
+          <span class="divider">|</span>
+          <span class="temp-f">{{ forecast.temperatureF }}&deg;F</span>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="remote-cta">
+    <a routerLink="/weather-detail" class="btn-primary">
+      View Detailed Forecast (Remote MFE) &rarr;
+    </a>
+  </div>
+}

@@ -1,0 +1,10 @@
+<nav class="navbar">
+  <a routerLink="/" class="logo">Weather MFE</a>
+  <ul class="nav-links">
+    <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a></li>
+    <li><a routerLink="/weather-detail" routerLinkActive="active">Weather Detail (Remote)</a></li>
+  </ul>
+</nav>
+<main class="content">
+  <router-outlet />
+</main>
