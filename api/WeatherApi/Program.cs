@@ -6,7 +6,8 @@ builder.Services.AddCors(options =>
     {
         policy.WithOrigins(
                 "http://localhost:4200",   // Shell (host) dev server
-                "http://localhost:4201"    // Weather-remote (MFE) dev server
+                "http://localhost:4201",   // Weather-remote (MFE) dev server
+                "http://localhost:4300"    // Standalone host dev server
             )
             .AllowAnyHeader()
             .AllowAnyMethod();

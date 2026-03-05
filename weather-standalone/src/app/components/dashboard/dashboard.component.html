@@ -1,0 +1,38 @@
+<section class="hero">
+  <h1>Weather Dashboard</h1>
+  <p class="subtitle">Standalone Angular 21 host with Native Federation</p>
+</section>
+
+@if (loading()) {
+  <div class="loader">
+    <div class="loader__ring"></div>
+    <span>Fetching weather&hellip;</span>
+  </div>
+}
+
+@if (error(); as err) {
+  <div class="alert alert--error">{{ err }}</div>
+}
+
+@if (!loading() && !error()) {
+  <div class="grid">
+    @for (f of forecasts(); track f.date) {
+      <article class="card">
+        <span class="card__icon">{{ f.icon }}</span>
+        <time class="card__date">{{ f.date }}</time>
+        <p class="card__summary">{{ f.summary }}</p>
+        <div class="card__temps">
+          <span class="card__c">{{ f.temperatureC }}&deg;C</span>
+          <span class="card__sep">/</span>
+          <span class="card__f">{{ f.temperatureF }}&deg;F</span>
+        </div>
+      </article>
+    }
+  </div>
+
+  <div class="cta">
+    <a routerLink="/weather-detail" class="cta__btn">
+      Open Remote MFE Detail View &rarr;
+    </a>
+  </div>
+}
